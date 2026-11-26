@@ -99,6 +99,41 @@ npm start
 ```
 Then open `http://localhost:3000/`.
 
+## Task 4.2P – Add a Database
+ 
+Builds on 3.2P's Express + Materialize architecture, but with a real database
+behind it and its own data model - MongoDB via Mongoose instead of a static
+in-memory array, with different fields and sample data from the Prac 4 example
+so the implementation is clearly its own.
+ 
+- `server.js` - serves `public/` statically, connects to MongoDB
+  (`recipeBoxDB`), and exposes:
+  - `GET /api/recipes` - all recipes, read from the `recipes` collection
+  - `GET /api/recipes/:id` - a single recipe by Mongo `_id`
+  - `GET /api/recipes/cuisine/:cuisine` - recipes filtered by cuisine
+  - `POST /api/suggestions` - saves a "Suggest a Recipe" submission to the
+    `suggestions` collection (previously this just logged to the console
+    client-side; it's now a real server-side function)
+- Recipe fields: `name, cuisine, difficulty, prepTimeMinutes, servings,
+  ingredients[], image, chefNotes` (different from the Prac 4
+  `title/image/link/description` schema).
+- `seed.js` - clears and repopulates the `recipes` collection with 4 sample
+  dishes (Butter Chicken, Tonkotsu Ramen, Tacos al Pastor, Greek Salad).
+- `public/js/scripts.js` - fetches `GET /api/recipes` on page load and
+  renders a Materialize card per recipe (cuisine/difficulty/prep-time/servings
+  chips, with ingredients + chef's notes on the card-reveal); the suggestion
+  modal now POSTs to `/api/suggestions` instead of only alerting.
+**To run:**
+```bash
+cd 4.2P
+npm install
+# make sure MongoDB is running locally, then:
+npm run seed   # populates recipeBoxDB with sample recipes
+npm start
+```
+Then open `http://localhost:3000/`.
+ 
+
 ## Git workflow
 
 ```bash

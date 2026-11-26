@@ -1,0 +1,29 @@
+{
+  "name": "sit725-4.2p-recipe-box",
+  "version": "1.0.0",
+  "description": "SIT725 Task 4.2P - Add a Database (Recipe Box, own variation with cuisine/difficulty/ingredients fields + server-side suggestion saving)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shlokamdar/SIT725_s226463713.git"
+  },
+  "keywords": [
+    "Nodejs",
+    "Express",
+    "Materialize",
+    "MongoDB",
+    "Mongoose",
+    "SIT725"
+  ],
+  "author": "Shloka Kamdar",
+  "license": "MIT",
+  "homepage": "https://github.com/shlokamdar/SIT725_s226463713#readme",
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongoose": "^8.9.0"
+  }
+}
