@@ -39,8 +39,6 @@ const loadRecipes = () => {
         });
 }
 
-// This now really persists the suggestion server-side instead of only
-// logging it to the console — the "function moved to the server" change.
 const submitSuggestion = () => {
     const formData = {
         first_name: $('#first_name').val(),

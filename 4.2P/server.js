@@ -72,7 +72,6 @@ app.get("/api/recipes/:id", async (req, res) => {
     }
 });
 
-// Optional filter, to make use of the new "cuisine" field
 app.get("/api/recipes/cuisine/:cuisine", async (req, res) => {
     try {
         const recipes = await Recipe.find({ cuisine: new RegExp(`^${req.params.cuisine}$`, "i") });
@@ -82,8 +81,6 @@ app.get("/api/recipes/cuisine/:cuisine", async (req, res) => {
     }
 });
 
-// Suggestions — this is the function that moved client -> server.
-// The modal form now POSTs here instead of only logging to the console.
 app.post("/api/suggestions", async (req, res) => {
     try {
         const { first_name, recipe_name, email } = req.body;

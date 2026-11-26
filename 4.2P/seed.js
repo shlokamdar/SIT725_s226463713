@@ -1,7 +1,4 @@
-// Run with: node seed.js (or: npm run seed)
-// Populates recipeBoxDB.recipes with sample data that is deliberately
-// different from both the Prac 4 slides and the 3.2P static array.
-// Safe to re-run: it clears the recipes collection first.
+
 const mongoose = require('mongoose');
 
 mongoose.connect('mongodb://127.0.0.1:27017/recipeBoxDB');
