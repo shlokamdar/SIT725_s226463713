@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Books Catalogue</title>
+<style>
+  :root {
+    --paper: #ede3cd;
+    --card: #faf6ec;
+    --ink: #2b2118;
+    --ink-soft: #5a4f3f;
+    --rust: #a6472f;
+    --rust-dark: #7e3321;
+    --line: #c9bb9c;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.015),
+        rgba(0, 0, 0, 0.015) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    min-height: 100vh;
+  }
+
+  .drawer-label {
+    text-align: center;
+    padding: 36px 20px 8px;
+  }
+
+  .drawer-label .tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+    margin: 14px 0 4px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+
+  .byline {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .controls {
+    text-align: center;
+    margin: 18px 0 10px;
+  }
+
+  button {
+    background: var(--rust);
+    color: var(--paper);
+    border: 1px solid var(--rust-dark);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 9px 20px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: var(--rust-dark);
+  }
+
+  #main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 24px 70px;
+  }
+
+  #status-banner {
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin: 14px 0;
+    min-height: 1em;
+  }
+
+  #books-list {
+    display: none;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .book-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.86rem;
+    padding: 11px 16px;
+    border-bottom: 1px dashed var(--line);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+
+  .book-row:last-child {
+    border-bottom: none;
+  }
+
+  .book-row:hover {
+    background: #f2ead7;
+  }
+
+  .book-row.selected {
+    background: #fffdf7;
+    border-left: 3px solid var(--rust);
+  }
+
+  .book-row .price {
+    color: var(--rust-dark);
+    font-weight: bold;
+  }
+
+  #book-detail {
+    display: none;
+    margin-top: 22px;
+    border: 1px solid var(--rust);
+    background: #fffdf7;
+    padding: 18px 20px;
+  }
+
+  #book-detail .detail-title {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--line);
+    margin-bottom: 10px;
+  }
+
+  .detail-row {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.88rem;
+  }
+
+  .detail-row:last-child {
+    border-bottom: none;
+  }
+
+  .detail-label {
+    flex: 0 0 110px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--rust);
+    font-weight: bold;
+    padding-top: 2px;
+  }
+
+  .detail-value {
+    flex: 1;
+    line-height: 1.5;
+  }
+
+  #error-state {
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85rem;
+    color: var(--rust-dark);
+    display: none;
+  }
+
+  footer {
+    text-align: center;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    padding: 10px 20px 30px;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+  <div class="drawer-label">
+    <span class="tag">Fiction &middot; A&ndash;Z</span>
+    <h1>Books Catalogue developed by s226463713</h1>
+    <div class="byline">SIT725 5.2C — MVC + MongoDB, price stored as Decimal128</div>
+  </div>
+
+  <div id="main">
+    <div class="controls">
+      <button id="get-books-btn">Get all books</button>
+    </div>
+
+    <div id="status-banner"></div>
+
+    <div id="books-list"></div>
+    <div id="book-detail"></div>
+    <div id="error-state">— could not reach the server —</div>
+  </div>
+
+  <footer>records served from GET /api/books</footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('get-books-btn');
+      const statusEl = document.getElementById('status-banner');
+      const listEl = document.getElementById('books-list');
+      const detailEl = document.getElementById('book-detail');
+      const errorEl = document.getElementById('error-state');
+
+      btn.addEventListener('click', () => {
+        detailEl.style.display = 'none';
+        errorEl.style.display = 'none';
+        listEl.style.display = 'none';
+        listEl.innerHTML = '';
+        statusEl.textContent = 'pulling records...';
+
+        fetch('/api/books')
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((body) => renderList(body.data))
+          .catch((err) => {
+            console.error('Error fetching books:', err);
+            statusEl.textContent = '';
+            errorEl.style.display = 'block';
+          });
+      });
+
+      function renderList(books) {
+        listEl.innerHTML = '';
+
+        if (!Array.isArray(books) || books.length === 0) {
+          statusEl.textContent = 'no records on file';
+          return;
+        }
+
+        books.forEach((book) => {
+          const row = document.createElement('div');
+          row.className = 'book-row';
+
+          const title = document.createElement('span');
+          title.textContent = book.title;
+
+          const price = document.createElement('span');
+          price.className = 'price';
+          price.textContent = book.price + ' AUD';
+
+          row.appendChild(title);
+          row.appendChild(price);
+
+          row.addEventListener('click', () => {
+            document
+              .querySelectorAll('.book-row')
+              .forEach((el) => el.classList.remove('selected'));
+            row.classList.add('selected');
+            loadBookDetail(book.id);
+          });
+
+          listEl.appendChild(row);
+        });
+
+        listEl.style.display = 'block';
+        statusEl.textContent =
+          books.length + (books.length === 1 ? ' record' : ' records') + ' on file';
+      }
+
+      function loadBookDetail(id) {
+        errorEl.style.display = 'none';
+
+        fetch('/api/books/' + id)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((body) => renderDetail(body.data))
+          .catch((err) => {
+            console.error('Error fetching book:', err);
+            detailEl.style.display = 'none';
+            errorEl.style.display = 'block';
+          });
+      }
+
+      function renderDetail(book) {
+        detailEl.innerHTML = '';
+
+        const heading = document.createElement('div');
+        heading.className = 'detail-title';
+        heading.textContent = 'record detail';
+        detailEl.appendChild(heading);
+
+        const fields = [
+          ['Title', book.title],
+          ['Author', book.author],
+          ['Year', book.year],
+          ['Genre', book.genre],
+          ['Summary', book.summary],
+          ['Price (AUD)', book.price],
+        ];
+
+        fields.forEach(([label, value]) => {
+          const row = document.createElement('div');
+          row.className = 'detail-row';
+
+          const labelEl = document.createElement('div');
+          labelEl.className = 'detail-label';
+          labelEl.textContent = label;
+
+          const valueEl = document.createElement('div');
+          valueEl.className = 'detail-value';
+          valueEl.textContent = value;
+
+          row.appendChild(labelEl);
+          row.appendChild(valueEl);
+          detailEl.appendChild(row);
+        });
+
+        detailEl.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

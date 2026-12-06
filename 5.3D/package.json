@@ -1,0 +1,15 @@
+{
+  "name": "sit725-5.3d-books-mvc-db-validation",
+  "version": "1.0.0",
+  "description": "SIT725 5.3D - Books catalog MVC + MongoDB with ethical software principles (schema validation, safe writes)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test:validation": "node validation-tests.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "mongoose": "^8.24.11"
+  }
+}
