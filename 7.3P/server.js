@@ -22,7 +22,7 @@ function updateEveryone() {
 io.on('connection', (socket) => {
   console.log(`Viewer connected (${io.of('/').sockets.size} online)`);
   updateEveryone(); 
-nt.
+
   socket.on('team:join', (name, reply) => {
     if (typeof reply !== 'function') return;
     if (socket.data.teamKey) return reply({ ok: false, message: 'You have already joined.' });
