@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live CTF Scoreboard | SIT725 7.3P</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Live CTF Scoreboard</h1>
+      <p class="byline">SIT725 7.3P | Developed by s226463713</p>
+    </div>
+    <p id="status" class="status" role="status">Connecting...</p>
+  </header>
+
+  <section class="team-bar">
+    <form id="join-form">
+      <label for="team-name">Team name</label>
+      <input id="team-name" maxlength="20" autocomplete="off" required />
+      <button type="submit">Join</button>
+    </form>
+    <p id="playing-as" hidden></p>
+    <p id="join-message" class="bad" role="alert"></p>
+  </section>
+
+  <p id="announcement" class="announcement" role="status" hidden></p>
+
+  <main>
+    <section>
+      <h2>Challenges</h2>
+      <div id="challenges"></div>
+    </section>
+
+    <aside>
+      <h2>Scoreboard</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Team</th><th class="num">Solved</th><th class="num">Score</th></tr>
+        </thead>
+        <tbody id="teams"></tbody>
+      </table>
+      <p id="no-teams" class="empty">No teams yet. Be the first to join.</p>
+
+      <h2>Solve feed</h2>
+      <ul id="feed"></ul>
+      <p id="no-solves" class="empty">Solves will appear here as they happen.</p>
+    </aside>
+  </main>
+
+  <!-- socket.io.js has to load before scripts.js -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="scripts.js"></script>
+</body>
+</html>
